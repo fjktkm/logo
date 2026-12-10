@@ -31,7 +31,7 @@ pub fn apply_noise_argb32(data: &mut [u8], size: u32, seed: u64, intensity: f64,
 
     let size = size as usize;
     for (y, row) in data.chunks_exact_mut(stride).take(size).enumerate() {
-        for (x, pixel) in row.chunks_exact_mut(4).take(size).enumerate() {
+        for (x, pixel) in row.as_chunks_mut::<4>().0.iter_mut().take(size).enumerate() {
             if pixel[3] == 0 {
                 continue;
             }
